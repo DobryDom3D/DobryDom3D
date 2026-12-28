@@ -43,8 +43,9 @@ jobs:
           distribution: temurin
           java-version: "26.0.2+10"
 
-      - name: Install Ant
-        run: brew install ant
+      # Preinstalled on the runner images; Homebrew no longer supports Intel Macs
+      - name: Check preinstalled Ant
+        run: ant -version
 
       - name: Headless tests
         timeout-minutes: 25
