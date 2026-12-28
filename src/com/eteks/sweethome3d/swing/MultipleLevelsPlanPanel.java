@@ -393,6 +393,8 @@ public class MultipleLevelsPlanPanel extends JPanel implements PlanView, Printab
         this.multipleLevelsTabbedPane.setComponentAt(planIndex, new LevelLabel(home.getLevels().get(planIndex)));
       }
       this.oneLevelPanel.add(this.planScrollPane);
+      // JTabbedPane hides the components it removes or replaces, so make the plan visible again
+      this.planScrollPane.setVisible(true);
       layout.show(this, ONE_LEVEL_PANEL_NAME);
     } else {
       layout.show(this, MULTIPLE_LEVELS_PANEL_NAME);
